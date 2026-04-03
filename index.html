@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eliza's Birthday ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    color: rgb(15, 14, 14);
+
+    background: linear-gradient(-45deg, #0d001a, #330033, #660066, #1a001a);
+    background-size: 400% 400%;
+    animation: gradientBG 10s ease infinite;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Message */
+.message {
+    position: absolute;
+    top: 5%;
+    width: 100%;
+    text-align: center;
+    font-size: 5vw; /* responsive */
+    font-weight: bold;
+}
+
+/* Countdown */
+.countdown {
+    position: absolute;
+    top: 12%;
+    width: 100%;
+    text-align: center;
+    font-size: 4vw;
+    color: #ffb3ff;
+}
+
+/* Image */
+.photo {
+    position: absolute;
+    top: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.photo img {
+    width: 30vw;
+    height: 30vw;
+    max-width: 150px;
+    max-height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #ff80bf;
+    box-shadow: 0 0 20px #ff80bf;
+}
+
+/* Heart */
+.heart {
+    position: absolute;
+    top: 60%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(1.5);
+}
+
+/* Text particles */
+.love {
+    position: absolute;
+    color: #ff99cc;
+    font-size: 3vw; /* responsive */
+    animation: float 4s linear infinite;
+    text-shadow: 0 0 10px #fff;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); opacity: 1; }
+    100% { transform: translateY(-20px); opacity: 0.4; }
+}
+
+/* Sticker */
+.sticker {
+    position: absolute;
+    bottom: 5%;
+    right: 5%;
+    font-size: 8vw;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="message">Happy Birthday Eliza ❤️</div>
+<div class="countdown" id="countdown"></div>
+
+<div class="photo">
+    <img src="eliza2.jpg" alt="Eliza">
+</div>
+
+<div class="heart" id="heart"></div>
+
+<div class="sticker">💋🎉</div>
+
+<audio autoplay loop>
+    <source src="ngenge.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// ❤️ Heart
+const heart = document.getElementById("heart");
+
+for (let t = 0; t < Math.PI * 2; t += 0.1) {
+    let x = 16 * Math.pow(Math.sin(t), 3);
+    let y = 13 * Math.cos(t) 
+          - 5 * Math.cos(2*t) 
+          - 2 * Math.cos(3*t) 
+          - Math.cos(4*t);
+
+    let span = document.createElement("span");
+    span.className = "love";
+    span.innerText = "Eliza ❤️";
+
+    span.style.left = (x * 12) + "px";
+    span.style.top = (-y * 12) + "px";
+    span.style.animationDelay = (Math.random() * 2) + "s";
+
+    heart.appendChild(span);
+}
+
+// ⏳ Countdown
+const countdown = document.getElementById("countdown");
+const targetDate = new Date("June 13, 2026 00:00:00").getTime();
+
+setInterval(() => {
+    const now = new Date().getTime();
+    const diff = targetDate - now;
+
+    if (diff <= 0) {
+        countdown.innerHTML = "🎉 It's Eliza's Birthday! 🎉";
+        return;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / (1000 * 60)) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
+
+    countdown.innerHTML =
+        `${days}d ${hours}h ${minutes}m ${seconds}s 💖`;
+}, 1000);
+</script>
+
+</body>
+</html>
